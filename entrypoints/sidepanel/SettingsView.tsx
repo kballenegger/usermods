@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { UsageSetting } from './UsageSetting';
 import { SUBSCRIPTIONS_OFF } from '@/lib/buildflags';
 import { commitContextBudget, loadSettings, MIN_CONTEXT_BUDGET, savePrefs } from '@/lib/settings';
 import { resolveScope } from '@/lib/sidepanel';
@@ -103,6 +104,7 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
       <ProvidersSection view={providers} onSaving={setProvidersSaving} />
 
       <div className="label">Preferences</div>
+      {import.meta.env.CHROME && <UsageSetting />}
 
       {/* Their toggle, wearing the volt switch rather than a native checkbox. */}
       <label className="field">

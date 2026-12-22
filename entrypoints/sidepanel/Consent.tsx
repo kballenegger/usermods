@@ -1,6 +1,7 @@
 // The first-run data notice. Shown over the whole panel before the first message is ever sent, and
 // again from Settings → "Review data notice". Plain words, no dark patterns: the only way past it
 // is the button that says the user understands.
+import { UsageSetting } from './UsageSetting';
 import { SUBSCRIPTIONS_OFF } from '@/lib/buildflags';
 import { acceptConsent } from '@/lib/consent';
 import { useShell } from './shell';
@@ -48,8 +49,7 @@ export function Consent({ onAccept, onDismiss }: { onAccept: () => void; onDismi
           With more than one connected, each message goes only to the one named {modelWhere}.
         </p>
         <span className="muted" style={{ fontSize: 'var(--fs-meta)' }}>
-          Nothing is sent to the author of usermods. There is no usermods account, no usermods server, and no
-          analytics or telemetry of any kind.
+          The developer never receives your page content or messages.
         </span>
       </div>
 
@@ -61,6 +61,8 @@ export function Consent({ onAccept, onDismiss }: { onAccept: () => void; onDismi
           provider it belongs to, to authenticate you.
         </p>
       </div>
+
+      {import.meta.env.CHROME && <UsageSetting />}
 
       <p className="muted" style={{ margin: 0, fontSize: 'var(--fs-meta)' }}>
         usermods is open source and MIT licensed, so you can read all of this in the code.

@@ -187,7 +187,7 @@ async function openPanel(ctx, extId, { settings = {}, storage = {} } = {}) {
     async ([s, extra]) => {
       // consent: the first-run data notice, acknowledged. Without it the notice stands in for the
       // chat and there is no composer to drive — the same seeding scripts/screenshots.mjs does.
-      await chrome.storage.local.set({ settings: s, consent: { version: 1, acceptedAt: Date.now() }, ...extra });
+      await chrome.storage.local.set({ settings: s, consent: { version: 2, acceptedAt: Date.now() }, ...extra });
     },
     [{ provider: 'openai-compatible', baseUrl: BASE_URL, apiKey: '', model: 'demo', ...settings }, storage],
   );

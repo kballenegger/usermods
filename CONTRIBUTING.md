@@ -196,9 +196,8 @@ is far easier for it.
 
 ## Things worth knowing before you propose something big
 
-- **The extension has no server and collects nothing.** No telemetry, no analytics, no crash
-  reporting, no account. A feature that needs a usermods-operated backend is not going to land, and
-  [PRIVACY.md](PRIVACY.md) is a promise, not a draft.
+- Keep usage reporting optional and limited to the fixed events in [PRIVACY.md](PRIVACY.md).
+  Never include page, chat or mod data in a report.
 - **Mods are plain userscripts.** Nothing proprietary in the format, and Tampermonkey compatibility
   is the compatibility target. If a change would make a usermods script fail to run under
   Tampermonkey, it needs a very good argument.

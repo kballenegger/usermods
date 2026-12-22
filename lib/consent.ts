@@ -15,7 +15,7 @@ export interface ConsentRecord {
  * Bumping this re-shows the notice to everyone. Only do that when what the extension sends, or
  * where it sends it, has materially changed — not for wording fixes.
  */
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = import.meta.env?.CHROME ? 2 : 1;
 
 export async function loadConsent(): Promise<ConsentRecord | null> {
   try {

@@ -1,3 +1,4 @@
+import { recordUsage } from '@/lib/usage';
 import { runAgent, type AgentEnv } from '@/lib/agent/loop';
 import { RETRY_POLICY_KEY, resolvePolicy } from '@/lib/agent/retry';
 import { isDomCondition, urlMatches, type WaitOutcome, type WaitSpec } from '@/lib/agent/wait';
@@ -275,6 +276,7 @@ export default defineBackground(() => {
       // loop turns it into image parts, and slimMessages decides how long the history keeps it.
       const turn: UserTurn = { id: req.id, text: req.text, refs: req.refs, images: req.images };
       const { start } = sessions.accept(req.chatId, req.tabId, turn);
+      recordUsage('message');
       if (start) void runChat(req.chatId, req.tabId, turn);
     });
     // The panel going away does NOT stop a run. The model history is keyed by chat id and written
@@ -1451,6 +1453,7 @@ async function handleRpc(req: RpcRequest): Promise<unknown> {
       });
       const mods = await upsertMod(mod);
       await syncRegistrations();
+      if (!existing) recordUsage('script-install');
       return mods;
     }
     case 'mods.saveSource': {
@@ -1865,6 +1868,7 @@ async function saveArtifactAsMod(
   // The index mirror follows the link, so the switcher's "Editing" label and the dashboard's chat
   // list are right the moment a first save creates the link.
   await setChatArtifact(chatId, next.id, next.versions.length, { id: mod.id, name: mod.name });
+  recordUsage('chat-save');
   return { artifact: next, mod, created: !into, relinked };
 }
 
