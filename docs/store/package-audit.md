@@ -1,4 +1,20 @@
-# Store package audit — v0.1.2
+# Chrome Web Store package audit for 0.1.3
+
+Built on 2026-12-22 with `npm run zip:store`. The upload file is
+`.output/usermods-0.1.3-chrome.zip` (521,256 bytes, 36 files, 1,457,668 bytes unpacked).
+
+SHA-256: `a8dc8a65591343063597fda9ec112276592a9d6eb8f431a50a3fac58838b2d21`
+
+The ZIP passes its CRC check. Its MV3 manifest names version 0.1.3 and Chrome 135 or later.
+The permissions remain `sidePanel`, `storage`, `scripting`, `userScripts`,
+`declarativeNetRequest` and host access to `<all_urls>`. The package contains no source maps,
+TypeScript sources or Safari popup and mod runner files.
+
+The worker and shared UI bundle contain the extension's Umami property and endpoint. The UI
+bundle contains **Share usage counts**. Both subscription sign-in hosts remain in the worker.
+The reviewer endpoint listed the model in the instructions and returned a chat completion.
+
+## Previous audit for 0.1.2
 
 What is inside the zip that goes to the Chrome Web Store, checked before the 0.1.2 submission. Rebuild
 and re-audit with `npm run zip:store` whenever the package changes.
@@ -31,7 +47,7 @@ Read from the unzipped package, not from `lib/manifest.ts`.
 |---|---|---|
 | `manifest_version` | `3` | ✅ |
 | `name` | `usermods` | ✅ |
-| `version` | `0.1.1`, matches `package.json` | ✅ |
+| `version` | `0.1.2`, matches `package.json` | ✅ |
 | `description` | `Vibe-code userscripts in place. Customize any website by chatting with any LLM.` (79 chars, under the 132-char limit) | ✅ |
 | `icons` | 16, 32, 48, 96, 128, all five present in `icon/` | ✅ |
 | `permissions` | `sidePanel`, `storage`, `scripting`, `userScripts`, `declarativeNetRequest`: exactly these five. **`tabs` is gone since 0.1.0** ([why](permissions.md#tabs-no-longer-requested)) | ✅ |

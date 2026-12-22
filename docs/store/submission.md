@@ -21,11 +21,15 @@
   restores the old build. Steps are under [Submitting 0.1.2](#submitting-012).
 - **2026-11-09: 0.1.2 submitted, pending review.** Package, description, host-permission
   justification and test instructions replaced; the reviewer key was checked first and lists
-  `ornith-1.5-35b`. The submit dialog ticks "Publish automatically" by default: untick it every time.
-- **2026-11-11**. Chrome published 0.1.2 with subscription sign-in.
-- Before uploading the next version, update the description, host permission and privacy
-  answers for usage counts with an opt-out. Mark User activity and Location in the dashboard.
-- Automatic publication is **off**: an approved item waits for Publish to be pressed.
+  `ornith-1.5-35b`. Submitted with "Publish automatically" unticked.
+- **2026-11-11: 0.1.2 accepted and published.**
+  Subscription sign-in in the store build passed review. It went through in about two days and
+  no mail arrived, again: check the dashboard Status tab. Published the same day; the dashboard
+  read "Published - public" right after.
+- Automatic publication is **on** from 0.1.3 (Kenneth, 2026-11-11): leave "Publish automatically"
+  ticked in the submit dialog (it is ticked by default). To see whether an update has gone out,
+  check the version on the [public listing](https://chromewebstore.google.com/detail/usermods/dhmdjekbeinhhnfhcgnkgdpgdafpboic);
+  it needs no sign-in, unlike the dashboard.
 
 Things the dashboard turned out to do differently from Google's docs, learned on the first
 submission:
@@ -114,6 +118,16 @@ and read a page's text. None of it changes the permissions or what the listing h
 
 ---
 
+## Submitting 0.1.3
+
+1. Verify the reviewer key lists `ornith-1.5-35b` and works for a chat.
+2. Upload `.output/usermods-0.1.3-chrome.zip` from `npm run zip:store`. Check the [package audit](package-audit.md).
+3. Replace the [description](listing.md) and [host permission justification](permissions.md).
+4. Under Privacy practices, add User activity and Location. Check all five categories against
+   [the data usage table](listing.md#data-usage--what-this-item-collects) and verify the public policy.
+5. Check [Test instructions](reviewer-notes.md), submit with "Publish automatically" ticked,
+   and verify the version on the public listing after approval.
+
 ## Submitting 0.1.2
 
 `PRIVACY.md` on `main` must already carry the sign-in wording, because the dashboard links to it.
@@ -127,7 +141,7 @@ and read a page's text. None of it changes the permissions or what the listing h
 4. **Test instructions → Additional instructions** → replace with the block in
    [reviewer-notes.md](reviewer-notes.md#test-instructions). It now names the model id the reviewer
    key allows.
-5. **Submit for review.** Leave automatic publication off.
+5. **Submit for review.** (At the time it went with automatic publication off; from 0.1.3 leave it on.)
 
 Do not upload again while it is in review. Check the listing as well as the mailbox.
 
@@ -154,7 +168,7 @@ In the dashboard, on the item above. Nothing here needs a decision; it is upload
    [reviewer-notes.md](reviewer-notes.md#test-instructions).
 7. Leave everything else as it is: category, language, icon, promo tiles, URLs, data-usage
    checkboxes, the three certifications, the privacy policy URL, distribution.
-8. **Submit for review.** Do not tick automatic publication.
+8. **Submit for review.** Leave "Publish automatically" ticked.
 
 Before pressing Submit:
 
@@ -233,7 +247,7 @@ needs a new block.
 [Are you using remote code?](permissions.md#are-you-using-remote-code). (Selecting No disables the
 field, so the explanation is never read.)
 
-**Data usage**: check these three and leave the rest unchecked. The reasoning for each is in
+**Data usage**: check these five and leave the rest unchecked. The reasoning for each is in
 [listing.md](listing.md#data-usage--what-this-item-collects).
 
 | Category | Check |
@@ -243,9 +257,9 @@ field, so the explanation is never read.)
 | Financial and payment information | No |
 | **Authentication information** | **Yes** |
 | **Personal communications** | **Yes** |
-| Location | No |
+| **Location** | **Yes** |
 | Web history | No |
-| User activity | No |
+| **User activity** | **Yes** |
 | **Website content** | **Yes** |
 
 **Certifications**: check all three.
