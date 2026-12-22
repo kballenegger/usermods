@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { sharingUsage, USAGE_KEY } from '@/lib/usage';
+import { sharingUsage, usageEnabled, USAGE_KEY } from '@/lib/usage';
 
 export function UsageSetting() {
   const [enabled, setEnabled] = useState<boolean>();
   const [error, setError] = useState(false);
   useEffect(() => {
     const changed = (changes: Record<string, chrome.storage.StorageChange>) => {
-      if (changes[USAGE_KEY]) setEnabled(changes[USAGE_KEY].newValue === true);
+      if (changes[USAGE_KEY]) setEnabled(usageEnabled(changes[USAGE_KEY].newValue));
     };
     chrome.storage.local.onChanged.addListener(changed);
     void sharingUsage().then(setEnabled).catch(() => setError(true));
@@ -30,9 +30,9 @@ export function UsageSetting() {
         Share usage counts
       </span>
       <span>
-        Send an event to the developer's Umami server at analytics.elusic.com when you open the panel,
+        On by default. Sends an event to analytics.elusic.com when you open the panel,
         send a message, save a mod from chat or install a script. No page addresses, messages, code or
-        account IDs. The server sees your IP address and browser. Change this anytime in Settings.
+        account IDs. The server sees your IP address and browser.
       </span>
       {error && <span role="alert">Could not access the usage setting.</span>}
     </label>

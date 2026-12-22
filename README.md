@@ -112,11 +112,11 @@ For Safari, `node scripts/safari-xcode.mjs doctor` says what your Xcode allows, 
 
 ## Privacy
 
-usermods has no account. Chrome builds from source offer optional usage counts in Settings, off by default. The developer can count panel opens, messages submitted, mods saved from chat and script installs. The reports contain no page or chat content. To change a page, the model has to see it, so when you send a message usermods sends — **directly from your browser to the provider you picked for that chat, and nowhere else** — your message, the page's address and title, a pruned copy of its HTML, details of elements it looks up or you point at, and a screenshot of the visible tab when the model asks for one. If the page is your mailbox or your bank, that content goes too; close the panel on pages you would rather not share. With a local model, your pages and messages stay on your machine.
+usermods has no account. Chrome builds with usage reporting send counts by default. Turn off **Share usage counts** under **Settings → Advanced** to opt out. The developer can count panel opens, messages submitted, mods saved from chat and script installs. The reports contain no page or chat content. To change a page, the model has to see it, so when you send a message usermods sends — **directly from your browser to the provider you picked for that chat, and nowhere else** — your message, the page's address and title, a pruned copy of its HTML, details of elements it looks up or you point at, and a screenshot of the visible tab when the model asks for one. If the page is your mailbox or your bank, that content goes too; close the panel on pages you would rather not share. With a local model, your pages and messages stay on your machine.
 
 Your API key, subscription tokens, saved mods, their `GM_setValue` stores and your chat history all live in extension local storage on your device. Keys and tokens are sent only to the endpoint they authenticate.
 
-The panel says all of this in the side panel before your first message, and the notice is always available again from Settings → *Review data notice*. The full policy is in [PRIVACY.md](PRIVACY.md); the Chrome Web Store submission material is in [docs/store/](docs/store/).
+The panel explains what goes to your model provider before your first message, and the notice is always available again from Settings → *Review data notice*. The full policy is in [PRIVACY.md](PRIVACY.md); the Chrome Web Store submission material is in [docs/store/](docs/store/).
 
 ## Contributing
 

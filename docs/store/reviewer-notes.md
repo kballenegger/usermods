@@ -69,8 +69,9 @@ their own key for each, which is stored in `chrome.storage.local` on their devic
 that provider's endpoint as an `Authorization` header on their own requests. It is never sent to
 the developer. Removing a provider deletes its key.
 
-Share usage counts is off by default. Enable it in Settings to see event requests to
-analytics.elusic.com for panel opens, message submissions, saves from chat and script installs.
+Chrome sends events to analytics.elusic.com by default for panel opens, message submissions,
+saves from chat and script installs. Turn off Share usage counts under Settings → Advanced
+and repeat those actions to verify that reporting stops.
 
 Settings opens on a **Providers** list (empty on a fresh install, with the line "No provider yet")
 followed by an **Add provider** row of preset buttons. The key supplied to the reviewer is for an

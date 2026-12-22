@@ -235,7 +235,7 @@ async function main() {
       async ([base]) => {
         await chrome.storage.local.set({
           settings: { provider: 'openai-compatible', baseUrl: base, apiKey: '', model: 'demo', theme: 'dark' },
-          consent: { version: 2, acceptedAt: Date.now() },
+          consent: { version: 1, acceptedAt: Date.now() },
           connections: { v: 1, list: [{ id: 'capture', kind: 'openai-compatible', label: 'Anthropic', baseUrl: base, apiKey: '', extraModels: ['claude-opus-5'] }] },
           modelChoice: { connectionId: 'capture', model: 'claude-opus-5', label: 'Anthropic' },
         });

@@ -24,7 +24,7 @@
   `ornith-1.5-35b`. The submit dialog ticks "Publish automatically" by default: untick it every time.
 - **2026-11-11**. Chrome published 0.1.2 with subscription sign-in.
 - Before uploading the next version, update the description, host permission and privacy
-  answers for optional usage counts. Mark User activity and Location in the dashboard.
+  answers for usage counts with an opt-out. Mark User activity and Location in the dashboard.
 - Automatic publication is **off**: an approved item waits for Publish to be pressed.
 
 Things the dashboard turned out to do differently from Google's docs, learned on the first

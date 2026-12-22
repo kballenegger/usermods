@@ -453,7 +453,7 @@ export async function bannerFlow({ launch, log, outDir, capture = false }) {
     // An extension page to seed storage from.
     const ext = await b.ctx.newPage();
     await ext.goto(`chrome-extension://${b.extId}/sidepanel.html`);
-    const setMods = (mods) => ext.evaluate(async (m) => chrome.storage.local.set({ mods: m, consent: { version: 2, acceptedAt: Date.now() } }), mods);
+    const setMods = (mods) => ext.evaluate(async (m) => chrome.storage.local.set({ mods: m, consent: { version: 1, acceptedAt: Date.now() } }), mods);
     const pinterest = (version, extra = {}) =>
       mod(
         `// ==UserScript==\n// @name         Pinterest Dark (Polished)\n// @namespace    https://gist.github.com/KillaMeep/c5e8506a7c32169843d0373f710dfb02\n// @version      ${version}\n// @match        https://*.pinterest.com/*\n// ==/UserScript==\n`,

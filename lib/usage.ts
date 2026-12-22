@@ -1,9 +1,15 @@
+declare const __TEST_BUILD__: boolean;
+
 export const USAGE_KEY = 'shareUsage';
 
 type Action = 'panel-open' | 'message' | 'chat-save' | 'script-install';
 
+export function usageEnabled(value: unknown): boolean {
+  return value === undefined || value === true;
+}
+
 export async function sharingUsage(): Promise<boolean> {
-  return (await chrome.storage.local.get(USAGE_KEY))[USAGE_KEY] === true;
+  return usageEnabled((await chrome.storage.local.get(USAGE_KEY))[USAGE_KEY]);
 }
 
 // Never pass through a page URL, chat, mod, or browser-generated identifier.
@@ -29,5 +35,5 @@ export async function sendUsage(action: Action): Promise<void> {
 }
 
 export function recordUsage(action: Action): void {
-  if (import.meta.env.CHROME) void sendUsage(action).catch((error) => console.warn('usermods usage', error));
+  if (import.meta.env.CHROME && !__TEST_BUILD__) void sendUsage(action).catch((error) => console.warn('usermods usage', error));
 }

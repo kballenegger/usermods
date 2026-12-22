@@ -100,7 +100,7 @@ What you save is a plain userscript with the standard header: nothing proprietar
 
 PRIVACY
 
-To change a page, the AI has to see it. Before your first message goes out, a notice lists what is sent: your messages; the address, title and content of the tab you are on; what its test scripts return from that tab; images you attach; and screenshots it asks for. All of it goes only to the provider you chose for that chat. Your keys and saved mods stay in local extension storage on your device. You can turn on Share usage counts in Settings to help the developer count panel opens, messages submitted, mods saved from chat and new installations. It is off by default and sends no page or chat content.
+To change a page, the AI has to see it. Before your first message goes out, a notice lists what is sent: your messages; the address, title and content of the tab you are on; what its test scripts return from that tab; images you attach; and screenshots it asks for. All of it goes only to the provider you chose for that chat. Your keys and saved mods stay in local extension storage on your device. Chrome reports panel opens, message submissions, saves from chat and userscript installs by default. Reports exclude page and chat content. To opt out, turn off Share usage counts under Settings → Advanced.
 
 Open source under the MIT license: https://github.com/kballenegger/usermods
 
@@ -192,7 +192,7 @@ the user's device. Answer:
 | **Personal communications** (emails, texts, chat messages) | **Yes** | The user's chat messages to the model are transmitted to the endpoint they configured. If the user opens the panel on a page that itself contains messages, that page content is part of what is sent — disclosed here for that reason. |
 | **Location** (region, IP address, GPS coordinates) | **Yes** | With usage reporting enabled, Umami receives the request IP and can derive an approximate region. |
 | **Web history** (the list of web pages a user has visited) | No | usermods keeps no history of visited pages, and transmits none. The address of the page a user is actively working on is sent as part of the conversation they started, which is covered by "Website content" below. |
-| **User activity** (clicks, mouse position, scroll, keystroke logging) | **Yes** | Optional counts of panel opens, message submissions, chat saves and script installs. |
+| **User activity** (clicks, mouse position, scroll, keystroke logging) | **Yes** | Default-on counts of panel opens, message submissions, chat saves and script installs. |
 | **Website content** (text, images, sounds, videos, hyperlinks) | **Yes** | This is the core one. Pruned page HTML, element details and screenshots of the visible tab are sent to the model endpoint the user configured, so it can write a script for that page. |
 
 ## Data usage — certifications
@@ -200,7 +200,7 @@ the user's device. Answer:
 Check all three. They are all true:
 
 1. **I do not sell or transfer user data to third parties, outside of the approved use cases.**
-   The developer receives optional feature counts. Page and chat content goes to the chosen provider.
+   The developer receives feature counts unless the user opts out. Page and chat content goes to the chosen provider.
 2. **I do not use or transfer user data for purposes that are unrelated to my item's single
    purpose.** True. Page content and messages are used only to write and run the userscript the user
    asked for.

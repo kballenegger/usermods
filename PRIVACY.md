@@ -6,8 +6,9 @@ usermods is an open-source browser extension that lets you customize websites by
 large language model of your choosing. It is published by Kenneth Ballenegger as a personal,
 non-commercial project under the MIT license.
 
-usermods has no account. Usage reporting is off by default. Chrome builds with the
-*Share usage counts* setting can send the developer four kinds of events if you turn it on.
+usermods has no account. **Chrome reports usage by default** on new installs and updates
+that include this feature. To stop reporting, open **Settings → Advanced** and turn off
+**Share usage counts**. The first panel open can be reported before you change this setting.
 The published Chrome versions through 0.1.2 and the Safari builds have no usage reporting.
 
 The canonical address of this policy — the one given to the Chrome Web Store — is
@@ -95,8 +96,8 @@ your chats is included. It happens only when you press that button.
 
 ## 3. Other network requests
 
-Besides the model endpoint, usermods makes network requests only in these cases. Each is started by
-an explicit action of yours, except the update check, which runs by itself and can be turned off:
+Besides the model endpoint, usermods makes the requests described below. Update checks and
+Chrome usage reports run automatically. You can turn each off in Settings.
 
 - **Listing a provider's models.** *Fetch models* in Settings, and opening the model picker, ask
   the provider you connected for its list of models, authenticated with your key.
@@ -125,8 +126,8 @@ form, as if you had typed it. usermods holds no GitHub or Greasy Fork credential
 stores, on your device, the address of the gist or script page and the gist's raw link. The install
 banner, which offers to install a userscript a page shows, reads only that page and makes no request.
 
-**Optional usage counts on Chrome.** You can turn *Share usage counts* on or off in Settings
-or in the data notice. The choice stays on your device. While on, usermods sends an event to
+**Usage counts on Chrome.** Your choice stays on this device. Unless you turn off
+*Share usage counts* in *Settings → Advanced*, usermods sends an event to
 the developer's Umami server at `analytics.elusic.com` when you open the panel, submit a
 message, save a mod from chat or install a new script. This tells the developer which
 features people use. Turning it off stops future reports.
@@ -170,14 +171,14 @@ including the [Limited Use](https://developer.chrome.com/docs/webstore/program-p
 requirements.
 
 usermods uses page and chat content only to build and run userscripts at your direction.
-The optional usage reports described in section 3 contain none of that content.
+The Chrome usage reports described in section 3 contain none of that content.
 usermods sells no data and uses none for advertising or creditworthiness.
 
 ## 8. Changes to this policy
 
 Material changes will be published in this file, and the version history is public in the git
-repository. If what usermods sends, or where it sends it, changes materially, the first-run notice
-will be shown again.
+repository. The first-run notice covers what goes to your model provider. If that content or
+its destination changes materially, usermods will show the notice again.
 
 ## 9. Contact
 

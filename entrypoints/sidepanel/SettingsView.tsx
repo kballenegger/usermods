@@ -104,7 +104,6 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
       <ProvidersSection view={providers} onSaving={setProvidersSaving} />
 
       <div className="label">Preferences</div>
-      {import.meta.env.CHROME && <UsageSetting />}
 
       {/* Their toggle, wearing the volt switch rather than a native checkbox. */}
       <label className="field">
@@ -241,6 +240,12 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
           </>
         )}
       </p>
+      {import.meta.env.CHROME && (
+        <details className="muted">
+          <summary>Advanced</summary>
+          <UsageSetting />
+        </details>
+      )}
     </div>
   );
 }

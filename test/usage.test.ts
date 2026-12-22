@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { sendUsage, USAGE_KEY } from '../lib/usage.ts';
 
-test('usage reports require explicit opt-in and stop on opt-out', async (t) => {
+test('usage reports start enabled, respect opt-out and resume after re-enabling', async (t) => {
   let choice: unknown;
   const original = Object.getOwnPropertyDescriptor(globalThis, 'chrome');
   Object.defineProperty(globalThis, 'chrome', { configurable: true, value: {
@@ -13,12 +13,6 @@ test('usage reports require explicit opt-in and stop on opt-out', async (t) => {
     else Reflect.deleteProperty(globalThis, 'chrome');
   });
   const request = t.mock.method(globalThis, 'fetch', async () => new Response());
-  await sendUsage('panel-open');
-  choice = 'true';
-  await sendUsage('message');
-  assert.equal(request.mock.callCount(), 0);
-
-  choice = true;
   for (const action of ['panel-open', 'message', 'chat-save', 'script-install'] as const) {
     await sendUsage(action);
     const [url, options] = request.mock.calls.at(-1)!.arguments;
@@ -39,4 +33,10 @@ test('usage reports require explicit opt-in and stop on opt-out', async (t) => {
   choice = false;
   await sendUsage('message');
   assert.equal(request.mock.callCount(), 4);
+  choice = true;
+  await sendUsage('panel-open');
+  assert.equal(request.mock.callCount(), 5);
+  choice = 'false';
+  await sendUsage('message');
+  assert.equal(request.mock.callCount(), 5);
 });
