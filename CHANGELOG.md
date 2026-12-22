@@ -6,6 +6,12 @@ All notable changes to usermods are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Firefox desktop 153+**. Thanks to mhay10 for the Firefox port in [#37](https://github.com/kballenegger/usermods/pull/37).
+  The toolbar opens the sidebar. Enable user scripts in Settings to run mods.
+  [Build and load a temporary copy](README.md#install-on-firefox).
+
 ### Fixed
 
 - A thinking model on an OpenAI-compatible server could look stuck and then end with nothing. Four

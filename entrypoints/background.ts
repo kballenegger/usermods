@@ -67,7 +67,7 @@ import {
   THINKING_FALLBACK_PANEL_NOTE,
   type ThinkingLevel,
 } from '@/lib/thinking';
-import { actionClickPlan, resolveScope, sidePanelAvailable, windowPanelPlan } from '@/lib/sidepanel';
+import { actionClickPlan, resolveScope, sidePanelAvailable, sidebarActionOpen, windowPanelPlan } from '@/lib/sidepanel';
 import { DEFAULT_CONTEXT_BUDGET } from '@/lib/types';
 import type { SidePanelScope } from '@/lib/types';
 import { looksLikeZip, parseTampermonkeyJson, parseTampermonkeyZipEntries, type TmScript } from '@/lib/tampermonkey';
@@ -94,6 +94,16 @@ const exec = createExecAdapter({
 export default defineBackground(() => {
   // Before anything can await: MV3 only wakes a sleeping worker for listeners registered here.
   exec.install();
+  if (import.meta.env.FIREFOX) {
+    chrome.permissions.onAdded.addListener(({ permissions }) => {
+      if (!permissions?.includes('userScripts')) return;
+      exec.install();
+      void prepareEngine(true).catch((e) => console.warn('[usermods] enable user scripts', e));
+    });
+    chrome.permissions.onRemoved.addListener(({ permissions }) => {
+      if (permissions?.includes('userScripts')) exec.install();
+    });
+  }
   // A test_mod registration belongs to the worker that made it, and no test survives a worker. One
   // left behind (the worker was killed between register and unregister) is removed here, before
   // anything else can run. See lib/exec/testrun.ts for the other two locks.
@@ -113,7 +123,7 @@ export default defineBackground(() => {
   void recoverRuns();
 
   /**
-   * Open the panel on the clicked tab alone.
+   * Open the panel on the clicked tab alone — or, on Firefox, open the browser-level sidebar.
    *
    * This listener only ever fires under 'tab' scope: under 'window', openPanelOnActionClick is on
    * and Chrome opens the window panel itself without firing onClicked.
@@ -126,12 +136,20 @@ export default defineBackground(() => {
    * under 'window' scope Chrome would not have fired onClicked at all, because openPanelOnActionClick
    * is part of Chrome's own persisted state for the extension and survives the worker sleeping. So
    * a click reaching this listener is already evidence the scope is 'tab'.
+   *
+   * On Firefox the plan is the browser-level sidebar instead: `sidebarAction.open()` is the only
+   * open, and there is no per-tab variant for scope or tabId to reach.
    */
   chrome.action.onClicked.addListener((tab) => {
+    const plan = actionClickPlan(panelScope, tab.id);
+    if (plan.sidebarOpen) {
+      // Firefox: the click is the gesture.
+      sidebarActionOpen().catch((e: unknown) => console.warn('[usermods] sidebarAction.open', e));
+      return;
+    }
     // With a popup in the manifest (Safari) the click opens the popup and this never fires; the
     // guard is for the case where a build has neither.
     if (!sidePanelAvailable()) return;
-    const plan = actionClickPlan(panelScope, tab.id);
     if (!plan.setOptions || !plan.open) return;
     // No await between these two: setOptions is fire-and-forget so open() stays in the gesture.
     // Chrome queues extension API calls from one context in order, so the options are in place by

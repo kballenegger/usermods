@@ -242,3 +242,44 @@ test('the userScripts adapter owes a sync exactly when the registered ids differ
   registered = [];
   assert.equal(await adapter.needsSync([]), false);
 });
+
+test('Firefox wires GM ports once per grant and drops old ports on revoke', async () => {
+  const runtime = {
+    getManifest: () => ({ optional_permissions: ['userScripts'], browser_specific_settings: { gecko: {} } }),
+    onConnect: event(),
+  };
+  const api = { runtime };
+  (globalThis as any).chrome = api;
+  const adapter = createExecAdapter({ handleGm: async () => 'ok', loadMods: async () => [], loadGmValues: async () => ({}) });
+  adapter.install();
+  assert.equal(adapter.status().available, false);
+  const changes: number[] = [];
+  const closed: number[] = [];
+  for (const round of [1, 2]) {
+    const onUserScriptMessage = event();
+    const onUserScriptConnect = event();
+    Object.assign(runtime, { onUserScriptMessage, onUserScriptConnect });
+    Object.assign(api, { userScripts: { getScripts: async () => [] } });
+    adapter.install();
+    adapter.install();
+    assert.equal(runtime.onConnect.listeners.length, 0);
+    assert.equal(onUserScriptMessage.listeners.length, 1);
+    assert.equal(onUserScriptConnect.listeners.length, 1);
+    for (const id of [1, 2]) {
+      onUserScriptConnect.listeners[0]!({
+        name: 'gm:mod-a', sender: { tab: { id }, frameId: 0 }, onDisconnect: event(),
+        postMessage: () => changes.push(id), disconnect: () => closed.push(id),
+      });
+    }
+    adapter.broadcast('mod-a', 'key', null, round, { tab: { id: 1 } as chrome.tabs.Tab, frameId: 0 });
+    assert.deepEqual(changes, Array(round).fill(2));
+    // Firefox removes the methods on retained event objects before permissions.onRemoved.
+    for (const e of [onUserScriptMessage, onUserScriptConnect]) Reflect.deleteProperty(e, 'removeListener');
+    Reflect.deleteProperty(api, 'userScripts');
+    Reflect.deleteProperty(runtime, 'onUserScriptMessage');
+    Reflect.deleteProperty(runtime, 'onUserScriptConnect');
+    adapter.install();
+    adapter.removeResultListener(() => {});
+    assert.equal(closed.length, 2 * round);
+  }
+});

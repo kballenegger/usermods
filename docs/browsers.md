@@ -1,14 +1,12 @@
 # Browser support: Firefox and Safari
 
 usermods ships on Chrome (manifest requires **Chrome 135+**, for the "Allow User Scripts" toggle
-`chrome.userScripts` needs) and has a Safari build for iOS and macOS. That build has been run in an
-iPhone 15 iOS 17.5 simulator; no physical iPhone or iPad run is claimed here, and no run as a loaded
-Safari extension on macOS is claimed either. This is a from-primary-sources look at what shipping on
-Firefox and Safari takes, API by API, plus effort estimates and a verdict for each.
+`chrome.userScripts` needs), has a Safari build for iOS and macOS, and runs on **Firefox 153+**.
+This is a from-primary-sources look at what shipping on each of them takes, API by API, plus effort
+estimates and a verdict for each.
 
-The Safari port is built. Read [docs/safari.md](safari.md) for how it works, how to build and install
-it, what its isolation guarantees are and what it cannot do. This page is the research the port came
-out of; it is kept as written, with the Safari verdict updated to match what shipped.
+See [Safari](safari.md) for the app build and [Firefox installation](../README.md#install-on-firefox)
+for temporary loading and packaging. Standard Firefox requires a signed XPI for permanent installation.
 
 Method: `grep -rn 'chrome\.' entrypoints/ lib/` for the exact call sites, then each API's support,
 minimum version and behavioral differences checked against MDN's webextensions browser-compat-data
@@ -50,6 +48,7 @@ cross-checked against the MDN and Chrome API reference pages. "false" means neve
 | | Chrome | Firefox | Safari |
 |---|---|---|---|
 | `userScripts` API at all | 120 (MV3 only) | **136** (MV3 only; desktop), **138** (Android) | **Not supported** |
+| [`userScripts.execute`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/userScripts/execute) | 135 | 153 | — |
 | `ExecutionWorld` (`USER_SCRIPT`/`MAIN`) | 120 | 136 | — |
 | `RegisteredUserScript.worldId` (per-script world isolation) | 133 | 136 | — |
 
@@ -185,76 +184,36 @@ flows with plain `fetch`, no `chrome.identity`), so there's nothing to port for 
 
 ---
 
-## Firefox: effort estimate and port plan
+## Firefox desktop
 
-**Verdict: feasible, moderate effort.** Every API usermods calls either exists on Firefox in
-close-to-identical shape (`userScripts`, `onUserScriptMessage`/`onUserScriptConnect`,
-`declarativeNetRequest`, `scripting.executeScript`, `storage.*`, `tabs.captureVisibleTab`) or has a
-well-documented Firefox-native equivalent that needs a real adapter (`sidePanel` → `sidebarAction`).
-`userScripts` landed in Firefox 136 (March 2025), so the floor is recent but stable — this is not
-waiting on an unshipped API anymore, which is presumably why the [roadmap](roadmap.md) entry ("Firefox,
-once its side panel story is settled") predates Firefox 136 shipping `userScripts` at all; the
-side-panel gap is now the only structural blocker, not the userscript execution model.
+The [original port by mhay10](https://github.com/kballenegger/usermods/pull/37) uses the Firefox
+sidebar. The toolbar and dashboard open it for the window. The minimum version is 153 because
+one-off runs use `userScripts.execute`. The registration API alone has been available since 136.
 
-**Build target:** `npx wxt build -b firefox` (WXT's Firefox target handles the `manifest_version`/
-`browser_specific_settings` shape and the `chrome.*` → `browser.*` promise-based namespace via its
-built-in polyfill, so most of `lib/` and `entrypoints/` need zero change).
+The extension starts without the optional `userScripts` permission. In Settings, choose
+**Enable user scripts**, select the permission in Firefox's prompt and click **Allow**.
+On grant, the background connects the GM message and port listeners, configures messaging and
+registers saved mods. Revoking permission in about:addons stops new runs. Firefox invalidates
+its event objects before notifying the extension, so the adapter drops its ports and attaches
+new listeners on the next grant. Reload pages to start a new copy of a mod.
 
-**What needs a Firefox-specific code path (not just a version bump):**
+The manifest declares website activity, website content, authentication information and personal
+communications as required for provider requests. Firefox builds omit Chrome usage reporting.
 
-1. **Side panel → sidebar.** The one real architecture change. `chrome.sidePanel.setPanelBehavior({
-   openPanelOnActionClick: true })` (`background.ts:24`) has no Firefox counterpart; replace with
-   `browser.action.onClicked.addListener(() => browser.sidebarAction.open())` behind a
-   `browser.sidePanel ? ... : ...` feature check (or a build-time `import.meta.env.FIREFOX` branch,
-   which WXT provides). The panel's own React code (`entrypoints/sidepanel/`) is unaffected — it's
-   the same page, opened differently. `entrypoints/sidepanel/App.tsx`'s `tabs.onActivated`/
-   `tabs.onUpdated` listeners (used to track which tab's chat to show) work unchanged since
-   `sidebarAction` panels, like `sidePanel`, are long-lived pages that can listen for tab events.
+### Verification before signing
 
-2. **`userScripts` permission request flow.** Chrome's model is a static manifest permission plus an
-   out-of-band browser-chrome toggle, which `userScriptsStatus()` already detects and surfaces as an
-   error message with instructions. Firefox's model is `optional_permissions: ['userScripts']` in the
-   manifest plus a runtime `browser.permissions.request(...)` call that must originate from a user
-   gesture in the extension's own UI (e.g. a "Enable user scripts" button in Settings, not an
-   automatic call on load). This replaces the toggle-detection logic with a request-and-await flow;
-   size: small, self-contained in `background.ts` + a Settings UI affordance.
+On 2026-12-22 the unsigned XPI passed this check in a fresh Firefox 162.0.2 profile.
 
-3. **`chrome.*` → cross-browser namespace.** WXT's polyfill covers this for the promise-based APIs
-   used throughout `lib/` and `entrypoints/`. The one spot to check by hand:
-   `lib/gm.ts`'s generated wrapper code is a **string template injected into registered user
-   scripts**, not bundled application code — it calls `chrome.runtime.sendMessage`/`connect`
-   directly (`typeof chrome !== 'undefined'` checks already present) because that's what
-   `chrome.userScripts.register()`'s `js: [{code}]` executes into, and WXT's bundler-level polyfill
-   doesn't touch strings interpreted at runtime inside the browser. Firefox exposes `chrome.*` as an
-   alias for `browser.*` in extension contexts including the `USER_SCRIPT` world (both are
-   Promise/callback-dual APIs there), so the existing `chrome.runtime.sendMessage(msg, callback)`
-   callback-style calls in the generated GM shim should work verbatim — worth a direct Firefox smoke
-   test of `GM_setValue`/`GM_addValueChangeListener` specifically, since this is the one code path
-   that bypasses the polyfill by construction.
+1. Save an enabled mod before granting permission. Confirm that the panel still shows setup.
+2. Grant permission in Settings. Confirm the saved mod runs once on each of two matching tabs.
+3. Call `GM_setValue` in one tab. Its `GM_addValueChangeListener` receives one local event.
+   The other tab receives one remote event. Check a one-off run with `userScripts.execute`.
+4. Remove the permission. Confirm the setup button returns and a fresh matching page stays unchanged.
+5. Grant again and repeat with a new value. Check that `GM_getValue` starts with the previous
+   value and both listeners fire once. Revoke again.
 
-4. **AMO listing language for the `userScripts` policy.** Not code — the review-facing description
-   needs to frame usermods within "user script manager" terms (explicit install action via Save,
-   visible/removable list in the Mods tab, both true today) and be ready to explain the Try/run-once
-   flow (`chrome.userScripts.execute` on an unsaved draft) if a reviewer asks, since it's arguably
-   outside "managing installed scripts." Doesn't block submission on its own, but is worth having an
-   answer for before submitting rather than after a rejection.
-
-5. **Regenerate store assets / manifest metadata** — `browser_specific_settings.gecko.id` and
-   `strict_min_version` (`136` for MV3 `userScripts`), an AMO listing separate from the Chrome Web
-   Store one, and updated screenshots if the sidebar chrome looks different from the side panel
-   (cosmetic, not architectural).
-
-**Not needed:** any change to the agent loop, provider adapters, mod header parsing, GM API surface,
-Tampermonkey import, or the install-page `.user.js` redirect — all of that is either pure TypeScript
-with no `chrome.*` calls or calls into APIs Firefox already matches.
-
-**Rough sizing:** the sidebar adapter and permission-request flow are each a day or so of focused
-work plus testing; the GM-shim namespace check is a few hours of manual verification, not new code;
-AMO listing copy and screenshots are a documentation task. Call it a small-to-medium single-session
-port, not a rearchitecture — bounded mostly by how much manual testing of `userScripts`/GM API
-parity on real Firefox is warranted before shipping, since that surface is exactly the part that
-can't be typechecked or unit-tested (`npm test` covers header/backup parsing only; there's no browser
-integration harness for `chrome.userScripts` and none is planned by this doc).
+`npm run zip:firefox` leaves the source ZIP intact for Mozilla review and renames only the
+current Firefox extension archive. Signing and AMO submission are separate steps.
 
 ## Safari verdict
 

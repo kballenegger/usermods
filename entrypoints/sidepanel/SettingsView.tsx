@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { UsageSetting } from './UsageSetting';
 import { SUBSCRIPTIONS_OFF } from '@/lib/buildflags';
 import { commitContextBudget, loadSettings, MIN_CONTEXT_BUDGET, savePrefs } from '@/lib/settings';
-import { resolveScope } from '@/lib/sidepanel';
+import { resolveScope, sidebarAvailable, userScriptsPending } from '@/lib/sidepanel';
 import { applyTheme } from '@/lib/theme';
 import { DEFAULT_CONTEXT_BUDGET, type Prefs, type Settings, type SidePanelScope, type ThemeChoice } from '@/lib/types';
 import { ProvidersSection } from './ProvidersSection';
@@ -37,6 +37,20 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
    * applied to a half-typed number — the whole of the user's third report.
    */
   const [budget, setBudget] = useState<string | null>(null);
+  /** Firefox: `permissions.request()` is in flight from the Enable user scripts button. */
+  const [enabling, setEnabling] = useState(false);
+  const [pendingGrant, setPendingGrant] = useState(userScriptsPending);
+  const [grantError, setGrantError] = useState('');
+  useEffect(() => {
+    if (!import.meta.env.FIREFOX) return;
+    const refresh = () => setPendingGrant(userScriptsPending());
+    chrome.permissions.onAdded.addListener(refresh);
+    chrome.permissions.onRemoved.addListener(refresh);
+    return () => {
+      chrome.permissions.onAdded.removeListener(refresh);
+      chrome.permissions.onRemoved.removeListener(refresh);
+    };
+  }, []);
 
   useEffect(() => {
     void loadSettings().then(setS);
@@ -76,6 +90,27 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
   }
 
   /**
+   * Turn on Firefox's userScripts permission.
+   *
+   * `permissions.request()` is the sanctioned grant path and must come from a user gesture — the
+   * button click is one. Chrome never gets here: the manifest asks for the permission at install, so
+   * `userScriptsPending()` is false there. After the grant, the panel's setup-banner poll clears.
+   */
+  async function enableUserScripts() {
+    setEnabling(true);
+    try {
+      setGrantError('');
+      const granted = await chrome.permissions.request({ permissions: ['userScripts'] });
+      setPendingGrant(!granted);
+      if (!granted) setGrantError('Permission declined. Your mods remain saved but cannot run.');
+    } catch (error) {
+      setGrantError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setEnabling(false);
+    }
+  }
+
+  /**
    * A draft the user typed and then closed the panel on still counts. The side panel is closed
    * constantly, and a number typed but not blurred would otherwise be dropped silently — which is
    * the same class of complaint as the clamping was.
@@ -102,6 +137,24 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
   return (
     <div className="view view-form">
       <ProvidersSection view={providers} onSaving={setProvidersSaving} />
+
+      {/*
+        Firefox only: usermods' userScripts permission is optional there (on Chrome it is install-time,
+        and the setup banner explains that). Turn it on here, or from about:addons → usermods →
+        Permissions tab — Firefox also lets the user do it there by hand.
+      */}
+      {pendingGrant && (
+        <label className="field">
+          <span className="toggle" style={{ marginBottom: 'var(--sp-1)' }}>
+            <button className="linklike" disabled={enabling} onClick={enableUserScripts}>Enable user scripts</button>
+          </span>
+          <span>
+            Firefox needs this on for mods to run. It can also be turned on from about:addons → usermods →
+            Permissions tab.
+          </span>
+          {grantError && <span role="alert">{grantError}</span>}
+        </label>
+      )}
 
       <div className="label">Preferences</div>
 
@@ -203,6 +256,12 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
           panel, which follows you until you close it. Either way, closing is the ✕ in the panel's
           own header — the toolbar icon opens it and cannot close it again.
         </span>
+        {sidebarAvailable() && (
+          <span>
+            {' '}On Firefox the sidebar is the browser's, so the choice does not change anything: the
+            toolbar click opens it, and there is no per-tab variant.
+          </span>
+        )}
       </label>
 
       {/*
