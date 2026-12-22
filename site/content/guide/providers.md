@@ -34,4 +34,4 @@ Under the models is **Thinking**: how hard the chat asks the model to reason. us
 
 ## Where your key goes
 
-Keys are stored in extension local storage on your device and sent only to the endpoint they authenticate. Point usermods at a local model and nothing leaves your machine.
+Keys are stored in extension local storage on your device and sent only to the endpoint they authenticate. When the model runs on this device, your messages and page content stay here. [Chrome usage counts](/guide/privacy) work independently of your choice of model.

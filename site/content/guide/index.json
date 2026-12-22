@@ -12,6 +12,6 @@
   { "slug": "sharing", "description": "Export a mod, share it as a GitHub gist or publish it on Greasy Fork." },
   { "slug": "dashboard", "description": "Every chat and every mod across every site in one tab." },
   { "slug": "side-panel", "description": "Keep the side panel on one tab or have it follow you across tabs." },
-  { "slug": "privacy", "description": "What usermods sends to your model provider, what stays on your device, and what it never does." },
+  { "slug": "privacy", "description": "What goes to your model provider, what stays on your device and how to turn off Chrome usage counts." },
   { "slug": "usermods-vs-tampermonkey", "description": "How usermods and Tampermonkey compare, feature by feature." }
 ]

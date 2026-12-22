@@ -259,8 +259,9 @@ const STEPS_TEXT = [
 ];
 
 const PRIVACY = [
-  'usermods has no server, no account and no telemetry. The author receives nothing.',
-  'To change a page, the model has to see it. When you send a message, usermods sends your message, the page\'s address and title, a pruned copy of its HTML, details of elements it looks up or you point at, and a screenshot of the visible tab when the model asks for one. All of it goes from your browser straight to the provider you picked for that chat, and nowhere else. If the page is your mailbox or your bank, that content goes too, so close the panel on pages you would rather not share. Point usermods at a local model and nothing leaves your machine.',
+  'You do not need a usermods account.',
+  'To change a page, the model has to see it. When you send a message, usermods sends your message, the page\'s address and title, a pruned copy of its HTML, details of elements it looks up or you point at, and a screenshot of the visible tab when the model asks for one. All of it goes from your browser straight to the provider you picked for that chat, and nowhere else. If the page is your mailbox or your bank, that content goes too, so close the panel on pages you would rather not share. If the model runs on this device, your messages and page content stay here.',
+  'Chrome versions through 0.1.2 and Safari do not report usage. Starting with Chrome extension version 0.1.3, usermods counts panel opens, message submissions, saves from chat and new script installs by default. These reports exclude page addresses, page content, messages and scripts. To opt out, turn off Share usage counts under Settings → Advanced.',
   'Your API keys, subscription tokens, saved mods, their GM_setValue stores and your chat history stay in extension storage on your device. Keys and tokens go only to the endpoint they authenticate.',
 ];
 
@@ -347,7 +348,7 @@ ${SHOTS.map((s) => `<figure class="shot${s.w > s.h ? ' wide' : ''}"><img src="/a
 <div>
 <h2 id="privacy">Privacy</h2>
 <div class="box">${PRIVACY.map((p) => `<p>${esc(p)}</p>`).join('')}
-<p>The panel shows this notice before your first message. The full policy is <a href="${gh('PRIVACY.md')}" rel="noopener">PRIVACY.md</a>.</p></div>
+<p>Before your first message, the panel explains what goes to your model. Read about <a href="/guide/privacy">Chrome usage counts</a>. The full policy is <a href="${gh('PRIVACY.md')}" rel="noopener">PRIVACY.md</a>.</p></div>
 </div>
 </div></section>
 
