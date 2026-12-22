@@ -15,11 +15,8 @@ The base URL and the key are **not in this repository** and never go in it. They
 (project vault, item "Ornith API - chrome-app-review - 14 days"). The instructions block carries
 neither, so it is pasted straight from this file.
 
-**The reviewer key is time-limited.** The one issued for the first submission was extended on
-2026-09-30 and now expires on **2026-10-17**; it is the same key and endpoint, so the Username and
-Password fields already hold the right values. If a review is still open a few days before that
-date, extend it again. A reviewer who meets an expired key sees an auth error, which looks exactly
-like a broken extension.
+**The reviewer key is time-limited.** Before each submission, verify model access and check
+that the key will remain valid through review. Update the dashboard if the credentials change.
 
 `npm run reviewer-walkthrough` follows these instructions against the store build: a fresh profile,
 the toggle turned on through `chrome://extensions`, the buttons found by the words below, a script
