@@ -196,9 +196,17 @@ export function App({ surface = 'panel' }: AppProps = {}) {
     // While the setup instructions are showing, keep asking. The user follows them in another tab
     // and comes back by clicking the page, not the panel, so no focus event arrives here and the
     // instructions would sit there after they had been followed.
+    if (import.meta.env.FIREFOX) {
+      chrome.permissions.onAdded.addListener(onFocus);
+      chrome.permissions.onRemoved.addListener(onFocus);
+    }
     const poll = usBlocked ? setInterval(() => void check(), 2000) : undefined;
     return () => {
       window.removeEventListener('focus', onFocus);
+      if (import.meta.env.FIREFOX) {
+        chrome.permissions.onAdded.removeListener(onFocus);
+        chrome.permissions.onRemoved.removeListener(onFocus);
+      }
       if (poll) clearInterval(poll);
     };
   }, [usBlocked]);

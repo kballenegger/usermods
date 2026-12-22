@@ -173,25 +173,31 @@ class UserScriptsAdapter implements ExecAdapter {
   }
 
   install(): void {
+    // Firefox exposes these events only while the optional permission is granted.
+    const probe = probeRuntime();
+    if (probe.firefox && !probe.permitted) {
+      // Firefox invalidates the event objects before onRemoved runs, including removeListener.
+      this.installed = false;
+      for (const ports of this.gmPorts.values()) for (const port of ports) port.disconnect();
+      this.gmPorts.clear();
+      return;
+    }
     if (this.installed) return;
-    this.installed = true;
-    // Registered mods call back here for GM_setValue, GM_xmlhttpRequest and friends. The USER_SCRIPT
-    // world has a channel of its own, so a message arriving on it can only have come from mod code
-    // and the modId it carries is as trustworthy as the world it came from.
-    chrome.runtime.onUserScriptMessage.addListener(
-      (msg: unknown, sender: chrome.runtime.MessageSender, sendResponse: (r?: unknown) => void) => {
-        const m = msg as Partial<GmMessage> | null;
-        if (!m || m.__usermods !== true || typeof m.modId !== 'string' || typeof m.type !== 'string') return false;
-        this.env
-          .handleGm(m as GmMessage, sender)
-          .then((result) => sendResponse({ result }))
-          .catch((e: unknown) => sendResponse({ error: e instanceof Error ? e.message : String(e) }));
-        return true;
-      },
-    );
-    chrome.runtime.onConnect.addListener((port) => {
+    const { onUserScriptMessage, onUserScriptConnect } = chrome.runtime;
+    const message = (msg: unknown, sender: chrome.runtime.MessageSender, sendResponse: (r?: unknown) => void) => {
+      const m = msg as Partial<GmMessage> | null;
+      if (!m || m.__usermods !== true || typeof m.modId !== 'string' || typeof m.type !== 'string') return false;
+      this.env.handleGm(m as GmMessage, sender)
+        .then((result) => sendResponse({ result }))
+        .catch((e: unknown) => sendResponse({ error: e instanceof Error ? e.message : String(e) }));
+      return true;
+    };
+    const connect = (port: chrome.runtime.Port) => {
       if (port.name.startsWith('gm:')) this.registerGmPort(port);
-    });
+    };
+    onUserScriptMessage.addListener(message);
+    onUserScriptConnect.addListener(connect);
+    this.installed = true;
   }
 
   async configure(): Promise<void> {
@@ -250,7 +256,7 @@ class UserScriptsAdapter implements ExecAdapter {
   }
 
   removeResultListener(fn: (msg: RunResultMessage) => void): void {
-    chrome.runtime.onUserScriptMessage.removeListener(fn as (m: unknown) => void);
+    chrome.runtime.onUserScriptMessage?.removeListener(fn as (m: unknown) => void);
   }
 
   broadcast(modId: string, key: string, oldValue: unknown, newValue: unknown, from: chrome.runtime.MessageSender): void {

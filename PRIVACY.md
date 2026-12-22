@@ -9,7 +9,7 @@ non-commercial project under the MIT license.
 usermods has no account. **Chrome reports usage by default** on new installs and updates
 that include this feature. To stop reporting, open **Settings → Advanced** and turn off
 **Share usage counts**. The first panel open can be reported before you change this setting.
-The published Chrome versions through 0.1.2 and the Safari builds have no usage reporting.
+The published Chrome versions through 0.1.2 and the Firefox and Safari builds have no usage reporting.
 
 The canonical address of this policy — the one given to the Chrome Web Store — is
 <https://github.com/kballenegger/usermods/blob/main/PRIVACY.md>. The source code for every claim on
