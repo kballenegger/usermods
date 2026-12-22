@@ -1,22 +1,22 @@
 # usermods Privacy Policy
 
-**Last updated: 2 November 2026**
+**Last updated: 22 December 2026**
 
 usermods is an open-source browser extension that lets you customize websites by chatting with a
 large language model of your choosing. It is published by Kenneth Ballenegger as a personal,
 non-commercial project under the MIT license.
 
-**usermods has no servers.** There is no usermods account, no usermods backend, no analytics and no
-telemetry. The author of usermods receives no data from the extension — none, ever. Everything below
-describes data that either stays on your own computer or travels directly from your browser to a
-service that *you* chose and configured.
+usermods has no account. **Chrome reports usage by default** on new installs and updates
+that include this feature. To stop reporting, open **Settings → Advanced** and turn off
+**Share usage counts**. The first panel open can be reported before you change this setting.
+The published Chrome versions through 0.1.2 and the Safari builds have no usage reporting.
 
 The canonical address of this policy — the one given to the Chrome Web Store — is
 <https://github.com/kballenegger/usermods/blob/main/PRIVACY.md>. The source code for every claim on
 this page is public at <https://github.com/kballenegger/usermods>.
 
 **Which build has the subscription sign-in.** ChatGPT and SuperGrok subscription sign-in is in the
-build on GitHub, the Safari app for iPhone and iPad on the App Store, and the Chrome Web Store build
+build on GitHub, the Safari build for iPhone and iPad, and the Chrome Web Store build
 from version 0.1.2. Version 0.1.1 on the Chrome Web Store omits it and contacts no vendor
 authentication endpoint. Signing in is always optional. The same policy covers all of these builds.
 
@@ -96,8 +96,8 @@ your chats is included. It happens only when you press that button.
 
 ## 3. Other network requests
 
-Besides the model endpoint, usermods makes network requests only in these cases. Each is started by
-an explicit action of yours, except the update check, which runs by itself and can be turned off:
+Besides the model endpoint, usermods makes the requests described below. Update checks and
+Chrome usage reports run automatically. You can turn each off in Settings.
 
 - **Listing a provider's models.** *Fetch models* in Settings, and opening the model picker, ask
   the provider you connected for its list of models, authenticated with your key.
@@ -126,13 +126,22 @@ form, as if you had typed it. usermods holds no GitHub or Greasy Fork credential
 stores, on your device, the address of the gist or script page and the gist's raw link. The install
 banner, which offers to install a userscript a page shows, reads only that page and makes no request.
 
-No request is ever made to a server operated by the author of usermods, because there is none.
+**Usage counts on Chrome.** Your choice stays on this device. Unless you turn off
+*Share usage counts* in *Settings → Advanced*, usermods sends an event to
+the developer's Umami server at `analytics.elusic.com` when you open the panel, submit a
+message, save a mod from chat or install a new script. This tells the developer which
+features people use. Turning it off stops future reports.
+
+Each report contains the action and fixed values identifying the extension dashboard.
+It includes no visited URLs, page content, messages, script names or source, account details,
+cookies or installation ID. The server sees the request time, IP address and browser headers.
+Umami uses network and browser information to estimate visitors and their region.
 
 ## 4. What usermods does not do
 
-- No analytics, no telemetry, no crash reporting, no usage statistics.
+- No crash reporting.
 - No advertising, no advertising identifiers, no retargeting.
-- No sale or transfer of user data to anyone. There is no recipient to transfer it to.
+- No sale of user data.
 - No collection of browsing history. usermods does not log, aggregate or transmit the sites you
   visit. A page's address is sent to your chosen model only as part of a conversation you started,
   and is stored locally with that conversation.
@@ -152,8 +161,7 @@ you saved on the sites their headers match, and to reach the model endpoints you
 
 ## 6. Children
 
-usermods is not directed at children and does not knowingly collect any data from anyone, of any
-age.
+usermods is not directed at children.
 
 ## 7. Chrome Web Store Limited Use affirmation
 
@@ -162,18 +170,15 @@ usermods' use of information received from Google APIs will adhere to the
 including the [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use)
 requirements.
 
-Specifically, and as described above: usermods handles user data only as necessary for its single
-purpose of building and running userscripts at your direction; it transmits data only to the model
-endpoints you connect and to hosts you explicitly ask it to contact; it transfers data to no third
-party other than the model provider you choose, at your direction, to provide the feature; it sells
-no data, uses no data for advertising or creditworthiness purposes, and permits no
-human access to user data, because no data ever reaches the developer.
+usermods uses page and chat content only to build and run userscripts at your direction.
+The Chrome usage reports described in section 3 contain none of that content.
+usermods sells no data and uses none for advertising or creditworthiness.
 
 ## 8. Changes to this policy
 
 Material changes will be published in this file, and the version history is public in the git
-repository. If what usermods sends, or where it sends it, changes materially, the first-run notice
-will be shown again.
+repository. The first-run notice covers what goes to your model provider. If that content or
+its destination changes materially, usermods will show the notice again.
 
 ## 9. Contact
 

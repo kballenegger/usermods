@@ -67,7 +67,11 @@ extension or restart of the browser is needed. `minimum_chrome_version` is 135 f
 usermods ships no credentials of any kind. The user connects one or more providers and supplies
 their own key for each, which is stored in `chrome.storage.local` on their device and sent only to
 that provider's endpoint as an `Authorization` header on their own requests. It is never sent to
-the developer, who operates no server. Removing a provider deletes its key.
+the developer. Removing a provider deletes its key.
+
+Chrome sends events to analytics.elusic.com by default for panel opens, message submissions,
+saves from chat and script installs. Turn off Share usage counts under Settings → Advanced
+and repeat those actions to verify that reporting stops.
 
 Settings opens on a **Providers** list (empty on a fresh install, with the line "No provider yet")
 followed by an **Add provider** row of preset buttons. The key supplied to the reviewer is for an

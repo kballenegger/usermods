@@ -48,8 +48,7 @@ export function Consent({ onAccept, onDismiss }: { onAccept: () => void; onDismi
           With more than one connected, each message goes only to the one named {modelWhere}.
         </p>
         <span className="muted" style={{ fontSize: 'var(--fs-meta)' }}>
-          Nothing is sent to the author of usermods. There is no usermods account, no usermods server, and no
-          analytics or telemetry of any kind.
+          The developer never receives your page content or messages.
         </span>
       </div>
 

@@ -45,6 +45,7 @@ export default defineConfig({
   outDirTemplate,
   vite: (env) => ({
     define: {
+      __TEST_BUILD__: JSON.stringify(testBuild),
       __STORE_BUILD__: JSON.stringify(storeBuild),
       // Safari ships API-key providers only for now; see lib/buildflags.ts for why. A literal
       // define, so the bundler folds the flag and drops lib/oauth from that build too.

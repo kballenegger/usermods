@@ -6,6 +6,10 @@ Companion files in this folder: [listing.md](listing.md) for every text field,
 how they were made. How the build itself is produced and checked is in
 [docs/safari.md](../../safari.md#distribution).
 
+As of 2026-12-22, App Store Connect lists iOS 0.1.1 build 2 as rejected under guideline
+3.1.1. The submission has unresolved issues. macOS 1.0 is still in Prepare for Submission.
+The steps below describe the original submission.
+
 ## The record
 
 | | |
@@ -19,7 +23,7 @@ how they were made. How the build itself is produced and checked is in
 | Categories | Developer Tools, then Utilities |
 | Subtitle | `Vibe-code userscripts` (Apple's limit is 30 characters) |
 | Age rating | 4+ |
-| App privacy | Published: Data Not Collected (matches [PRIVACY.md](../../../PRIVACY.md); the developer runs no server) |
+| App privacy | Published: Data Not Collected (matches [PRIVACY.md](../../../PRIVACY.md); Safari sends no usage reports) |
 | URLs | privacy policy, support and marketing already set, see [listing.md](listing.md) |
 | Export compliance | answered by `ITSAppUsesNonExemptEncryption = false` in the app's Info.plist, so the build is not held |
 

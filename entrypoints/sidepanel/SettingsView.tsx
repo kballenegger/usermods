@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { UsageSetting } from './UsageSetting';
 import { SUBSCRIPTIONS_OFF } from '@/lib/buildflags';
 import { commitContextBudget, loadSettings, MIN_CONTEXT_BUDGET, savePrefs } from '@/lib/settings';
 import { resolveScope } from '@/lib/sidepanel';
@@ -239,6 +240,12 @@ export function SettingsView({ onReviewNotice }: { onReviewNotice?: () => void }
           </>
         )}
       </p>
+      {import.meta.env.CHROME && (
+        <details className="muted">
+          <summary>Advanced</summary>
+          <UsageSetting />
+        </details>
+      )}
     </div>
   );
 }

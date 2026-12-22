@@ -1,3 +1,4 @@
+import { recordUsage } from '@/lib/usage';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { applyStoredTheme } from '@/lib/theme';
@@ -9,6 +10,7 @@ import { App } from './App';
 // DOMContentLoaded — for a case that is already handled. This corrects a stale mirror, which is a
 // no-op almost every time.
 void applyStoredTheme();
+recordUsage('panel-open');
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
