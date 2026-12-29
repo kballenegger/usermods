@@ -60,6 +60,18 @@ export function sidebarActionOpen(): Promise<void> {
   return (chrome as unknown as { sidebarAction: { open(): Promise<void> } }).sidebarAction.open();
 }
 
+// Open during the click. The chat handoff still works if the user opens the panel later.
+export function openModPanel() {
+  try {
+    if (sidebarAvailable()) void sidebarActionOpen().catch(() => {});
+    else if (sidePanelAvailable()) {
+      void chrome.sidePanel.open({ windowId: chrome.windows.WINDOW_ID_CURRENT })?.catch(() => {});
+    }
+  } catch {
+    // The browser can reject a gesture synchronously. Continue with the tab and handoff.
+  }
+}
+
 /**
  * Is Firefox's `userScripts` permission still missing while it is optional?
  *

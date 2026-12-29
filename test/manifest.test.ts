@@ -69,7 +69,7 @@ test('each build states its own minimum and not the other one', () => {
   assert.equal(safari.browser_specific_settings?.safari?.strict_min_version, SAFARI_MIN_VERSION);
   // No minimum_chrome_version on Firefox: it is a Chrome key, and Firefox accepts unknown keys as
   // warnings. The binding constraint there is userScripts.execute, at 153.
-  assert.equal(FIREFOX_MIN_VERSION, '153');
+  assert.equal(FIREFOX_MIN_VERSION, '153.0');
   assert.equal(firefox.minimum_chrome_version, undefined);
   assert.equal(firefox.browser_specific_settings?.gecko?.strict_min_version, FIREFOX_MIN_VERSION);
   // The AMO-required data-collection declaration (MDN: browser_specific_settings.gecko.data_collection_permissions).

@@ -213,7 +213,8 @@ On 2026-12-22 the unsigned XPI passed this check in a fresh Firefox 162.0.2 prof
    value and both listeners fire once. Revoke again.
 
 `npm run zip:firefox` leaves the source ZIP intact for Mozilla review and renames only the
-current Firefox extension archive. Signing and AMO submission are separate steps.
+current Firefox extension archive. See the [AMO draft](store/firefox-DRAFT.md) for listing copy,
+reviewer steps and source rebuild instructions. Signing and submission are separate steps.
 
 ## Safari verdict
 
