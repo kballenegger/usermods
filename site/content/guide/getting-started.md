@@ -26,6 +26,14 @@ Go back to **Chat**. The model this chat uses is the chip in the chat bar. Descr
 
 Before your first message, the panel shows what it will send to your provider. [Privacy](/guide/privacy) has the details.
 
-## Other browsers
+## Safari on Mac
 
-The Chrome Web Store build runs in Chrome. A Safari build for Mac, iPhone and iPad can be built from the [source on GitHub](https://github.com/kballenegger/usermods).
+[Download usermods for Mac](https://github.com/kballenegger/usermods/releases/latest/download/usermods.dmg) for macOS 13 or later on Apple silicon or Intel.
+
+1. Open the disk image and drag usermods to **Applications**.
+2. Open usermods once from Applications.
+3. In **Safari → Settings → Extensions**, turn on **usermods** and allow access to the websites where you want it to run.
+
+## Safari on iPhone and iPad
+
+Follow the [Safari guide on GitHub](https://github.com/kballenegger/usermods/blob/main/docs/safari.md) to build and install usermods from source.

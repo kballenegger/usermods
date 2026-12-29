@@ -14,7 +14,7 @@ Both usermods and Tampermonkey are browser extensions that run userscripts. user
 | | usermods | Tampermonkey |
 |---|---|---|
 | Write and edit scripts | By describing the change in a chat with a model of your choice, or in the dashboard's code editor | In its code editor |
-| Browsers | Chrome; Safari on Mac, iPhone and iPad (built from source) | Chrome, Edge, Firefox, Safari, Opera |
+| Browsers | Chrome, [Safari on Mac](https://github.com/kballenegger/usermods/releases/latest/download/usermods.dmg), Safari on iPhone and iPad (built from source) | Chrome, Edge, Firefox, Safari, Opera |
 | `GM_*` API | Most of it; menu commands, notifications and tab storage are stubs; no `GM_download`, `GM_cookie`, `GM_webRequest` | Full |
 | Update checks | Never automatic; review screen with permission changes, a diff and an optional model review | Automatic by default |
 | Import the other's library | Imports a Tampermonkey backup, with on/off state and stored values | Installs usermods mods as ordinary userscripts |

@@ -258,6 +258,10 @@ const STEPS_TEXT = [
   'Click the usermods icon to open the side panel on that tab. Go to Settings and click a preset under Add provider. Paste an API key or a local server URL, or sign in with ChatGPT or SuperGrok. It saves as you go. Back in Chat, the model is the chip in the chat bar.',
 ];
 
+const SAFARI_INSTALL = `[Download usermods for Mac](${GITHUB_URL}/releases/latest/download/usermods.dmg) for macOS 13 or later on Apple silicon or Intel. Open the disk image, drag usermods to Applications and open it once. Turn it on in **Safari → Settings → Extensions**.
+
+For iPhone and iPad, follow the [Safari build instructions](${gh('docs/safari.md')}). The [README](${GITHUB_URL}#install-from-source) covers building from source.`;
+
 const PRIVACY = [
   'You do not need a usermods account.',
   'To change a page, the model has to see it. When you send a message, usermods sends your message, the page\'s address and title, a pruned copy of its HTML, details of elements it looks up or you point at, and a screenshot of the visible tab when the model asks for one. All of it goes from your browser straight to the provider you picked for that chat, and nowhere else. If the page is your mailbox or your bank, that content goes too, so close the panel on pages you would rather not share. If the model runs on this device, your messages and page content stay here.',
@@ -343,7 +347,7 @@ ${SHOTS.map((s) => `<figure class="shot${s.w > s.h ? ' wide' : ''}"><img src="/a
 <li>Open <code>chrome://extensions</code>, click <strong>Details</strong> on usermods, and turn on <strong>Allow User Scripts</strong>. Chrome requires this toggle for any extension that runs userscripts, Tampermonkey included.</li>
 <li>Click the usermods icon to open the side panel on that tab. Go to <strong>Settings</strong> and click a preset under <strong>Add provider</strong>. Paste an API key or a local server URL, or sign in with ChatGPT or SuperGrok. It saves as you go. Back in <strong>Chat</strong>, the model is the chip in the chat bar.</li>
 </ol>
-<p>To build from source, or for Safari on Mac, iPhone and iPad, follow the <a href="${GITHUB_URL}#install-from-source" rel="noopener">README on GitHub</a>.</p>
+${renderMarkdown(SAFARI_INSTALL)}
 </div>
 <div>
 <h2 id="privacy">Privacy</h2>
@@ -389,7 +393,7 @@ ${library}
     `## Screenshots\n\n` + SHOTS.map((s) => `- ![${s.alt}](${origin}/assets/home/${s.file}) **${s.title}** ${s.caption}`).join('\n') + '\n\n' +
     `## Features\n\n${mdList(FEATURES)}\n\n` +
     `## Install\n\n` + STEPS_TEXT.map((s, i) => `${i + 1}. ${s}`).join('\n') +
-    `\n\nTo build from source, or for Safari, see ${GITHUB_URL}#install-from-source\n\n` +
+    `\n\n${SAFARI_INSTALL}\n\n` +
     `## Privacy\n\n${PRIVACY.join('\n\n')}\n\nFull policy: ${gh('PRIVACY.md')}\n\n` +
     `## Learn more\n\n` + LINKS.map(([t, href, d]) => `- [${t}](${href.startsWith('/') ? `${origin}${href}.md` : href}): ${d}`).join('\n') + '\n\n' +
     `## Scripts by site\n\n` +
