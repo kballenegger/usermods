@@ -56,7 +56,7 @@ export const CHROME_MIN_VERSION = '135';
 export const SAFARI_MIN_VERSION = '16.4';
 
 /** One-off runs use userScripts.execute, first available in Firefox 153. */
-export const FIREFOX_MIN_VERSION = '153';
+export const FIREFOX_MIN_VERSION = '153.0';
 export const FIREFOX_ID = 'usermods@kballenegger.com';
 
 /** The popup document. Safari's only UI surface, and never built for Chrome. */

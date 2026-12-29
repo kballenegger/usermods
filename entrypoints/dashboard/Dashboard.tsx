@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Chat } from '@/lib/chats';
 import { chatOpenUrl, HANDOFF_KEY, modOrigins, overview, type ChatHandoff } from '@/lib/dashboard';
+import { openModPanel } from '@/lib/sidepanel';
 import { rpc } from '@/lib/rpc';
 import { isConnected } from '@/lib/connections';
 import type { Mod } from '@/lib/types';
@@ -85,12 +86,7 @@ export function Dashboard() {
    * gesture is gone by the time the promise resolves. See the longer note on ChatsSection.openChat.
    */
   const openChat = useCallback((chat: Chat) => {
-    try {
-      const p = chrome.sidePanel.open({ windowId: chrome.windows.WINDOW_ID_CURRENT });
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    } catch {
-      /* not a gesture any more: the tab still opens and the panel restores this chat when opened */
-    }
+    openModPanel();
     void (async () => {
       const handoff: ChatHandoff = { chatId: chat.id, host: chat.host, at: Date.now() };
       await chrome.storage.session.set({ [HANDOFF_KEY]: handoff }).catch(() => {});
@@ -112,12 +108,7 @@ export function Dashboard() {
    */
   const editMod = useCallback(
     (mod: Mod) => {
-      try {
-        const p = chrome.sidePanel.open({ windowId: chrome.windows.WINDOW_ID_CURRENT });
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      } catch {
-        /* not a gesture any more: the tab still opens and the panel restores this chat when opened */
-      }
+      openModPanel();
       void (async () => {
         try {
           const r = await rpc({ type: 'mods.edit', modId: mod.id, host: '' });

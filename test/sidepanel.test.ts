@@ -1,12 +1,12 @@
 // The side panel's scope: on the tab you opened it from, or on every tab in the window.
 //   npm test
 //
-// Everything asserted here is a pure decision from lib/sidepanel.ts. The browser half — that Chrome
+// These tests cover lib/sidepanel.ts. The browser half — that Chrome
 // really does keep a tab-specific panel off the other tabs, and that a per-tab panel survives the
 // tab navigating — is covered by `npm run smoke:panelscope`.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { actionClickPlan, openChatPlan, PANEL_PATH, resolveScope, sidebarAvailable, windowPanelPlan } from '../lib/sidepanel.ts';
+import { actionClickPlan, openChatPlan, openModPanel, PANEL_PATH, resolveScope, sidebarAvailable, windowPanelPlan } from '../lib/sidepanel.ts';
 import { DEFAULT_SETTINGS } from '../lib/types.ts';
 
 // ---------- which scope a stored profile runs under ----------
@@ -123,4 +123,20 @@ test('a dashboard that cannot name its own tab still opens the page, in a new ta
 test('window scope keeps the old shape: a window-level open and a brand new tab', () => {
   assert.deepEqual(openChatPlan('window', 99, false), { tabPanel: null, windowPanel: true, navigation: 'create' });
   assert.deepEqual(openChatPlan('window', 99, true), { tabPanel: null, windowPanel: true, navigation: 'create' });
+});
+
+test('dashboard mod actions open the Firefox sidebar inside the click', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'chrome');
+  const calls: string[] = [];
+  try {
+    Object.defineProperty(globalThis, 'chrome', {
+      configurable: true,
+      value: { sidebarAction: { open: async () => calls.push('sidebar') } },
+    });
+    openModPanel();
+    assert.deepEqual(calls, ['sidebar']);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'chrome', previous);
+    else Reflect.deleteProperty(globalThis, 'chrome');
+  }
 });
