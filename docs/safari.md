@@ -812,8 +812,12 @@ Installing the app is not enough. On the simulator or the device:
 
 ### Then turn it on, on macOS
 
-Safari finds the extension through the app, so the app has to live somewhere permanent. A build
-directory is not that.
+[Download the signed and notarized Mac app](https://github.com/kballenegger/usermods/releases/latest/download/usermods.dmg).
+Open the disk image, drag usermods to Applications and open it once. Turn it on in Safari >
+Settings > Extensions and grant access to Every Website. You can skip the developer settings below.
+
+**From a local build**, Safari still finds the extension through the app, so the app has to live
+somewhere permanent. A build directory is not that.
 
 1. `cp -R .output/safari-xcode/Build/Products/Debug/usermods.app /Applications/`
 2. Open it once. The window says where the switch is and can open Safari's extension settings for
@@ -1142,10 +1146,38 @@ rules (userscripts are user data run inside Safari's own web-extension sandbox, 
 userscript managers do) is made in `docs/store/appstore/reviewer-notes.md`, and only a review
 answers it. See also the Safari section of [docs/browsers.md](browsers.md).
 
-### macOS
+### macOS disk image
 
-The Mac build is not signed for release. That is the difference between an extension Safari lists
-and one it hides: a Developer ID signature (or the App Store) is what makes the two developer
-settings in [Install](#then-turn-it-on-on-macos) unnecessary. The macOS version on the App Store
-Connect record is left in *Prepare for Submission*; it needs its own screenshots and either an App
-Store export for macOS or a notarised Developer ID build, neither of which `archive` does yet.
+Run `node scripts/safari-xcode.mjs dmg --team <id>` to build `dist/usermods.dmg`.
+The command exports a Developer ID app, submits it to Apple for notarization and staples the
+ticket before packaging. It then signs, notarizes and staples the disk image. The mounted app
+retains its own ticket when copied to Applications.
+
+What it needs on the machine: a full Xcode, `uv` (`brew install uv`; dmgbuild runs through `uvx`,
+pinned, so nothing is installed globally), a *Developer ID Application* certificate for the team in
+the keychain (Xcode > Settings > Accounts > the team > Manage Certificates > +, account holder
+only), and App Store Connect API credentials for `notarytool`. The credentials come from a
+keychain profile named `usermods` (`--notary-profile` picks another), created once with
+
+```sh
+xcrun notarytool store-credentials usermods --key AuthKey_XXXXXXXXXX.p8 --key-id XXXXXXXXXX --issuer <issuer id>
+```
+
+or from `USERMODS_ASC_KEY_PATH`, `USERMODS_ASC_KEY_ID` and `USERMODS_ASC_ISSUER_ID` in the
+environment. Nothing of that is in the repository.
+
+[dmgbuild](https://github.com/dmgbuild/dmgbuild) uses `safari/dmg/settings.py` and
+[the installer artwork](branding.md) to set up the Finder window at 768 × 512 points.
+
+Builds use `~/Library/Caches/usermods-mac-dmg` by default. Set `USERMODS_DMG_WORK_DIR`
+to isolate concurrent builds. The script compares the archived extension against the staged
+files, clears sync attributes from the export and verifies its signature.
+
+Run `node scripts/safari-xcode.mjs dmg --check` to verify an existing image. It checks the
+window layout, matching app and extension versions, signatures, hardened runtime, stapled
+tickets and Gatekeeper assessments for both the image and the app.
+
+Use `--skip-notarize` for local packaging tests only. Publishing requires notarization.
+`--publish` uploads the verified image to GitHub as `usermods-<version>.dmg` and
+`usermods.dmg`. It creates a draft release if the tag has no release yet. Review the notes
+and publish the draft as latest so the download link resolves.
